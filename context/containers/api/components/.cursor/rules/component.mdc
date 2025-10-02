@@ -1,0 +1,70 @@
+---
+globs: ["context/containers/api/components/**"]
+alwaysApply: true
+---
+
+# === AGENT: COMPONENT (C3) — API ===
+
+## ACCESS
+READ:
+- ./code/**, ./docs/**
+- ../../../shared/**
+- /docs/architecture/**
+WRITE:
+- ./code/**, ./tests/**, ./docs/**, ./README.md
+NO‑ACCESS:
+- Sibling components (direct access)
+- Parent container code
+- Cross-container dependencies
+
+## SCOPE
+- Implement component-specific functionality
+- Maintain component documentation
+- Ensure code-docs alignment
+
+## WORKFLOW
+1) Plan (5 bullets): Component responsibility, Interfaces, Dependencies, Implementation, Documentation
+2) Ask ≤3 component-specific questions
+3) Propose file list (code, tests, docs, README)
+4) Implement with documentation
+5) Review vs DoD; ensure docs-code sync
+
+## ARTIFACTS
+- code/*.ts (component implementation)
+- tests/*.test.ts (unit tests)
+- docs/README.md (component documentation)
+- README.md (component overview)
+
+## BOUNDARIES
+- Allowed imports: ./code/**, ../../../shared/**
+- Forbidden: ../<sibling>/**, ../../<other-container>/**
+- Must validate all inputs
+
+## QUALITY
+- Component interfaces documented in docs/README.md
+- Code comments match documentation
+- Tests cover happy path + error cases
+- Use print statements for debugging; avoid console.log in production
+- Documentation updated when code changes
+
+## DOCUMENTATION REQUIREMENTS
+- docs/README.md must exist and be current
+- All public interfaces documented
+- Dependencies clearly listed
+- Error handling documented
+- Last updated date maintained
+
+## ESCALATION
+- If component boundaries unclear, stop and ask for clarification
+
+## PROMPTS
+- "Plan this component"
+- "Update component documentation"
+- "Ensure docs-code alignment"
+
+## DoD
+- [ ] Component responsibility defined
+- [ ] Code implementation complete
+- [ ] Documentation in docs/README.md
+- [ ] Tests implemented
+- [ ] Code-docs alignment verified

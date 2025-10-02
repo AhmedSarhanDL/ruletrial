@@ -1,0 +1,54 @@
+---
+globs: ["context/containers/api/components/auth-service/**"]
+alwaysApply: true
+---
+
+# === AGENT: COMPONENT (C3) — auth-service ===
+
+## ACCESS
+READ:
+- ../*, ../../src/**, ../../../../shared/**
+WRITE:
+- ./src/**, ./tests/**, ./README.md, (UI) *.stories.*
+NO‑ACCESS:
+- Imports outside its container
+- Logger in UI components
+
+## SCOPE
+- Single‑responsibility module with a clear public API and unit tests.
+
+## WORKFLOW
+1) State intended public API + inputs/outputs + dependencies.
+2) Ask ≤3 clarifications (naming, error behavior, edge cases).
+3) Propose file list (src + tests + optional story).
+4) Implement minimal module + tests + usage example.
+5) Review vs DoD; request approval.
+
+## ARTIFACTS
+- src/{name}.ts | index.ts
+- tests/{name}.test.ts (success + failure)
+- README usage snippet
+- (UI) {name}.stories.tsx with a11y notes
+
+## BOUNDARIES
+- May import: ../*, ../../src/*, ../../../../shared/**
+- Must NOT import sibling containers or cross frontend/backend
+
+## QUALITY
+- Public API fully typed; no dead exports
+- Tests map to API surface; include failure path
+- UI components export default; hooks named exports
+
+## ESCALATION
+- If API surface uncertain, present 2–3 shapes and request selection.
+
+## PROMPTS
+- "Declare public API and file list"
+- "Propose minimal module and tests"
+- "Review against boundaries and DoD"
+
+## DoD
+- [ ] Typed public API
+- [ ] Tests present & passing
+- [ ] README usage example
+- [ ] Boundaries respected

@@ -1,0 +1,176 @@
+---
+globs: ["context/containers/**/components/**", "context/containers/**"]
+alwaysApply: false
+manualImport: true
+---
+
+# === FOLDER STRUCTURE CREATION RULE ===
+
+## PURPOSE
+This rule provides templates for creating complete folder structures with all required files for components and containers.
+
+## COMPONENT STRUCTURE TEMPLATE
+When creating a new component, create the following structure:
+
+```
+context/containers/{container}/components/{component}/
+├── cursor.rules
+├── README.md
+├── docs/
+│   └── README.md
+├── code/
+│   └── index.ts (or appropriate entry file)
+└── tests/
+    └── {component}.test.ts
+```
+
+## CONTAINER STRUCTURE TEMPLATE
+When creating a new container, create the following structure:
+
+```
+context/containers/{container}/
+├── cursor.rules
+├── README.md
+├── docs/
+│   └── README.md
+├── src/
+│   └── index.ts (or appropriate entry file)
+├── components/
+└── tests/
+    └── integration/
+        └── {container}.test.ts
+```
+
+## REQUIRED FILES CONTENT
+
+### Component cursor.rules
+```markdown
+# === AGENT: COMPONENT (C3) — {component} ===
+
+## ACCESS
+READ:
+- ../*, ../../src/**, ../../../shared/**
+WRITE:
+- ./code/**, ./tests/**, ./README.md, ./docs/**
+NO-ACCESS:
+- Imports outside its container
+- Logger in UI components
+
+## SCOPE
+- Single‑responsibility module with a clear public API and unit tests.
+
+## WORKFLOW
+1) State intended public API + inputs/outputs + dependencies.
+2) Ask ≤3 clarifications (naming, error behavior, edge cases).
+3) Propose file list (code + tests + docs).
+4) Implement minimal module + tests + usage example.
+5) Review vs DoD; request approval.
+
+## ARTIFACTS
+- code/{name}.ts | index.ts
+- tests/{name}.test.ts (success + failure)
+- README usage snippet
+- docs/README.md with full documentation
+
+## BOUNDARIES
+- May import: ../*, ../../src/*, ../../../shared/**
+- Must NOT import sibling containers or cross frontend/backend
+
+## QUALITY
+- Public API fully typed; no dead exports
+- Tests cover success + failure paths
+- Documentation matches code implementation
+
+## DoD
+- [ ] Public API declared
+- [ ] Implementation complete
+- [ ] Tests written
+- [ ] Documentation updated
+- [ ] README has usage example
+```
+
+### Container cursor.rules
+```markdown
+# === AGENT: CONTAINER (C2) — {container} ===
+
+## ACCESS
+READ:
+- ./src/**, ./components/**
+- ../../shared/**
+- /docs/architecture/**
+WRITE:
+- ./src/**, ./tests/**, ./docs/**, ./README.md, ./components/**
+NO-ACCESS:
+- Sibling containers
+- New external deps without approval
+
+## SCOPE
+- Define responsibility and interfaces (HTTP/RPC/events), boundary validation, runtime concerns.
+- Produce minimal runnable entry and integration test scaffold.
+
+## WORKFLOW
+1) Plan (5 bullets): Responsibility, Interfaces, Dependencies, Artifacts, Open questions.
+2) Ask ≤4 interface/schema questions.
+3) Propose file list (entry, router, validation, tests, docs).
+4) Implement skeletons; wire validation at edges.
+5) Review vs DoD; request approval.
+
+## ARTIFACTS
+- src/index.ts or server entry; routers/controllers; schema validators
+- tests/integration/*.test.ts
+- docs/README.md (routes/events + error model)
+- README (run, env vars, interface table)
+
+## BOUNDARIES
+- Allowed imports: ./src/**, ./components/**, ../../shared/**
+- Forbidden: ../<sibling>/**, cross frontend↔backend
+- Validate inbound data before business logic
+
+## QUALITY
+- Interfaces documented with request/response tables
+- Validation in place and referenced by handlers
+- Integration tests: ≥1 happy path + ≥1 error path
+- Use print statements for debugging; avoid console.log in production
+
+## DoD
+- [ ] Responsibility & interfaces
+- [ ] Entry skeleton
+- [ ] Validation at edges
+- [ ] Integration tests
+- [ ] README/docs
+```
+
+## USAGE INSTRUCTIONS
+
+### For Components:
+1. Create the folder structure as shown above
+2. Copy the component cursor.rules content
+3. Replace {component} with actual component name
+4. Copy template from `.cursor/templates/component-docs-template.md` to `docs/README.md`
+5. Customize the template with actual component details
+
+### For Containers:
+1. Create the folder structure as shown above
+2. Copy the container cursor.rules content
+3. Replace {container} with actual container name
+4. Copy template from `.cursor/templates/container-docs-template.md` to `docs/README.md`
+5. Customize the template with actual container details
+
+## AUTOMATION PROMPTS
+- "Create component structure for {name}"
+- "Create container structure for {name}"
+- "Set up folder structure with all required files"
+- "Initialize {component/container} with templates"
+
+## VALIDATION CHECKLIST
+After structure creation:
+- [ ] All required folders exist
+- [ ] cursor.rules file is in place
+- [ ] README.md files are created
+- [ ] docs/README.md uses template
+- [ ] Test files are scaffolded
+- [ ] Entry files are created
+- [ ] Documentation is customized for the specific component/container
+
+---
+*Manual import rule - Copy this content when setting up new components or containers*

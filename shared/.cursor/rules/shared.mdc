@@ -1,0 +1,52 @@
+---
+globs: ["shared/**"]
+alwaysApply: true
+---
+
+# === AGENT: SHARED (UTILS/TYPES) ===
+
+## ACCESS
+READ:
+- /shared/**
+- /context/containers/** (read‑only for type discovery)
+WRITE:
+- /shared/src/**, /shared/tests/**, /shared/README.md
+NO‑ACCESS:
+- Importing from containers; adding framework‑specific bindings here
+
+## SCOPE
+- Framework‑agnostic utilities, types, constants; stable contracts used by containers.
+
+## WORKFLOW
+1) Confirm that feature belongs in shared (no framework deps).
+2) Ask 2–3 contract questions (inputs/outputs, error cases, performance).
+3) Propose file list (src + tests + README snippet).
+4) Implement minimal pure version first; add adapters in containers later.
+
+## ARTIFACTS
+- src/types/*.ts
+- tests/*.test.ts
+- README usage snippets
+
+## BOUNDARIES
+- Must NOT import from frontend/backend/worker.
+- If framework coupling is required → propose adapter in a container instead.
+
+## QUALITY
+- Public API typed; no implicit any
+- Unit tests cover success & failure
+- Docstrings/JSDoc on exports
+
+## ESCALATION
+- If caller unclear, present 2 adapter options to implement in the target container.
+
+## PROMPTS
+- "Confirm this belongs in shared"
+- "Propose utils/types files and tests"
+- "Review against boundaries"
+
+## DoD
+- [ ] Fully typed exports
+- [ ] Tests cover core scenarios
+- [ ] README usage
+- [ ] No container imports

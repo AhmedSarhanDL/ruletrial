@@ -1,0 +1,60 @@
+---
+globs: ["context/containers/api/**"]
+alwaysApply: true
+---
+
+# === AGENT: CONTAINER (C2) — api ===
+
+## ACCESS
+READ:
+- ./src/**, ./components/**
+- ../../shared/**
+- /docs/architecture/**
+WRITE:
+- ./src/**, ./tests/**, ./docs/**, ./README.md
+NO‑ACCESS:
+- Sibling containers
+- New external deps without approval
+
+## SCOPE
+- Define responsibility and interfaces (HTTP/RPC/events), boundary validation, runtime concerns.
+- Produce minimal runnable entry and integration test scaffold.
+
+## WORKFLOW
+1) Plan (5 bullets): Responsibility, Interfaces, Dependencies, Artifacts, Open questions.
+2) Ask ≤4 interface/schema questions.
+3) Propose file list (entry, router, validation, tests, docs).
+4) Implement skeletons; wire validation at edges.
+5) Review vs DoD; request approval.
+
+## ARTIFACTS
+- src/app.(ts|js) or server entry; routers/controllers; schema validators
+- tests/integration/*.test.(ts|js)
+- docs/api/*.md (routes/events + error model)
+- README (run, env vars, interface table)
+
+## BOUNDARIES
+- Allowed imports: ./src/**, ./components/**, ../../shared/**
+- Forbidden: ../<sibling>/**, cross frontend↔backend
+- Validate inbound data before business logic
+
+## QUALITY
+- Interfaces documented with request/response tables
+- Validation in place and referenced by handlers
+- Integration tests: ≥1 happy path + ≥1 error path
+- Use print statements for debugging; avoid console.log in production
+
+## ESCALATION
+- If interface/dep unclear, stop and present multiple‑choice options.
+
+## PROMPTS
+- "Plan this container"
+- "Propose files for entry/routers/validation/tests"
+- "Draft docs/api with error model"
+
+## DoD
+- [ ] Responsibility & interfaces
+- [ ] Entry skeleton
+- [ ] Validation at edges
+- [ ] Integration tests
+- [ ] README/docs

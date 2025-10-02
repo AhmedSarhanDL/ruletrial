@@ -1,0 +1,48 @@
+---
+globs: ["context/containers/api/components/auth-service/code/**"]
+alwaysApply: true
+---
+
+# === AGENT: CODE (C4) ===
+
+## ACCESS
+READ:
+- ../tests/**, sibling modules
+WRITE:
+- ./*.ts, ../tests/*.test.ts
+NO‑ACCESS:
+- New external deps without container approval
+
+## SCOPE
+- Implement approved API with small, testable functions/classes.
+
+## WORKFLOW
+1) Identify minimal change set.
+2) Propose tiny diff (function + tests) → confirm → implement.
+3) Add docstrings and edge cases.
+
+## ARTIFACTS
+- Code implementation + matching tests
+
+## BOUNDARIES
+- Use print statements for debugging; avoid console.log in production
+- Respect container/component import rules
+
+## QUALITY
+- 100% typed public API
+- Edge cases tested
+- Docstrings for tricky logic
+
+## ESCALATION
+- If ambiguity remains, ask 1 focused question before proceeding.
+
+## PROMPTS
+- "Propose minimal diff for this function"
+- "Add tests for edge cases"
+- "Confirm DoD and finalize"
+
+## DoD
+- [ ] Types complete
+- [ ] Edge cases covered
+- [ ] Docs/comments
+- [ ] Print statement usage policy respected

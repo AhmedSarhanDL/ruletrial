@@ -1,0 +1,67 @@
+---
+globs: ["context/containers/**/components/**", "context/containers/**"]
+alwaysApply: true
+---
+
+# === DOCUMENTATION ALIGNMENT RULE ===
+
+## MANDATORY REQUIREMENTS
+Every component and container MUST have:
+
+### 1. Documentation Structure
+- `docs/README.md` - Component/container documentation
+- `README.md` - Overview and quick reference
+- Documentation must be current (last updated date)
+
+### 2. Code-Documentation Alignment
+- All public interfaces documented in `docs/README.md`
+- Code comments must match documentation
+- When code changes, documentation MUST be updated
+- Documentation changes must be reflected in code
+
+### 3. Documentation Content Requirements
+**For Components:**
+- Overview and responsibilities
+- Interfaces (input/output)
+- Dependencies
+- API endpoints (for API components)
+- State management (for UI components)
+- Error handling
+- Testing approach
+
+**For Containers:**
+- Container responsibility
+- Interface definitions
+- Dependencies
+- Runtime concerns
+- Integration points
+
+### 4. Quality Gates
+- ❌ **BLOCK**: Code changes without documentation updates
+- ❌ **BLOCK**: Documentation that doesn't match code
+- ❌ **BLOCK**: Missing `docs/README.md` files
+- ✅ **REQUIRE**: Last updated date in all documentation
+- ✅ **REQUIRE**: Interface documentation for all public APIs
+
+### 5. Validation Checklist
+Before any code changes:
+- [ ] Does `docs/README.md` exist?
+- [ ] Are all interfaces documented?
+- [ ] Does documentation match current code?
+- [ ] Is last updated date current?
+
+After any code changes:
+- [ ] Is documentation updated to reflect changes?
+- [ ] Are new interfaces documented?
+- [ ] Is last updated date updated?
+
+## ENFORCEMENT
+- This rule applies to ALL components and containers
+- Documentation must be maintained in sync with code
+- Missing or outdated documentation will block development
+- Use print statements for debugging; avoid console.log in production
+
+## PROMPTS
+- "Update documentation for this component"
+- "Ensure docs-code alignment"
+- "Validate documentation requirements"

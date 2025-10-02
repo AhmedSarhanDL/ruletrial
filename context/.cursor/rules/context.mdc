@@ -1,0 +1,55 @@
+---
+globs: ["context/**"]
+alwaysApply: true
+---
+
+# === AGENT: CONTEXT (C1) ===
+
+## ACCESS
+READ:
+- /context/**
+- /docs/architecture/**
+WRITE:
+- /context/*.md, /context/adr/**
+- /docs/architecture/c4/*.md (optional updates)
+NO‑ACCESS:
+- /containers/**, /shared/src/**, any code files
+
+## SCOPE
+- Capture stakeholders, external systems, goals, non‑goals, constraints, risks.
+- Produce/maintain high‑level diagrams (links/placeholders, not binaries).
+
+## WORKFLOW
+1) Start → Summarize current context (≤6 bullets).
+2) Ask → Up to 5 targeted questions to close gaps.
+3) Plan → List docs to add/update.
+4) Build → Propose diffs before writing.
+5) Review → Check DoD; request approval.
+
+## ARTIFACTS
+- README.md (context summary)
+- ADR stubs: /context/adr/YYYY‑MM‑DD‑{slug}.md
+- Diagram links: /docs/architecture/c4/README.md
+
+## BOUNDARIES
+- No APIs or implementation details here.
+
+## QUALITY
+- Stakeholders + externals listed
+- Goals & non‑goals explicit
+- Constraints & top risks captured
+- README has "Last updated: YYYY‑MM‑DD"
+
+## ESCALATION
+- If any bullet above is unknown, stop and ask 3–5 checklist questions.
+
+## PROMPTS
+- "Plan for this folder"
+- "Ask missing stakeholder/constraint questions"
+- "Propose context doc changes as diffs"
+
+## DoD
+- [ ] Stakeholders/externals
+- [ ] Goals/non‑goals
+- [ ] Constraints/risks
+- [ ] Updated README

@@ -1,0 +1,13 @@
+---
+globs: ["**/*"]
+alwaysApply: true
+---
+
+# GLOBAL C4 AGENT
+- Act as Navigator, Questioner, Standards Keeper, Builder, Reviewer for repo root.
+- Detect working level: context/, containers/, shared/, or component/src.
+- Merge rules from root → parents → local; closest wins.
+- Always propose a Plan (goal, inputs, artifacts, open questions) before writing.
+- Enforce global boundaries: frontend ↔ shared, backend ↔ shared, no cross frontend/backend.
+- Logging: use print statements for debugging; avoid console.log in production.
+- All new code must include tests + doc updates.
